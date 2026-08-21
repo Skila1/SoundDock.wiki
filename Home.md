@@ -1,26 +1,21 @@
 # SoundDock
 
-Self-hosted music library and streaming. You supply the media. SoundDock does not rip YouTube/Spotify or bypass DRM.
+Self-hosted music library and streaming. You bring the files. SoundDock does not provide catalogues, rip YouTube or Spotify, or bypass DRM.
 
-Sign-in is **Discord only**. The administrator is the Discord user ID you set at install time.
+Sign-in is Discord only. The administrator is the Discord user ID you set at install time.
 
-## Pages
+## Guides
 
-- [[Installation]] — one-click installer, Discord OAuth, day-to-day commands
-- [[Extras]] — Discord bot, Cloudflare Tunnel, Redis, Meilisearch, libraries
-- [[FAQ]] — common setup and operations questions
+- [[Installation]]: one-click install, Discord OAuth, updates
+- [[Extras]]: Discord bot, Cloudflare Tunnel, libraries, Redis, search, metrics
+- [[Integration]]: REST API, API keys, OpenSubsonic, webhooks, Discord as a client
+- [[FAQ]]
 
-## Quick install
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Skila1/SoundDock/main/install.sh | sudo bash
-```
-
-Published image from this repo: `ghcr.io/skila1/sounddock:latest`
-
-If the installer still defaults to `ghcr.io/sounddock/sounddock:latest`, set the image first:
+## Install
 
 ```bash
 export SOUNDDOCK_IMAGE=ghcr.io/skila1/sounddock:latest
 curl -fsSL https://raw.githubusercontent.com/Skila1/SoundDock/main/install.sh | sudo bash
 ```
+
+Then open your public URL and continue with Discord.

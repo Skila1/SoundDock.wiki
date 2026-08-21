@@ -1,43 +1,34 @@
 # Extras
 
-Optional services are Compose **profiles**. The one-click installer only prompts for **Discord bot** and **Cloudflare Tunnel**. Redis and Meilisearch live in the repo `docker-compose.yml` and are not written into `/opt/sounddock` unless you add them yourself.
+Optional pieces are Docker Compose **profiles**. The installer asks about the Discord bot and Cloudflare Tunnel. Redis and Meilisearch are in the repo compose file only; add them yourself on a one-click host if you need them.
 
-Work from `/opt/sounddock` after install (`docker compose` + `.env` there).
+Work from `/opt/sounddock` after install.
 
-## Discord bot worker
+## Discord bot
 
-Plays from **your SoundDock library only** (no Lavalink, YouTube, or Spotify ripping).
+The bot plays from **your** SoundDock library. It does not play YouTube or Spotify.
 
-**During install:** answer `y` to “Enable native Discord bot worker”. You can paste a bot token then, or set it later.
+**During install:** answer `y` when asked to enable the worker. You can paste a bot token then, or set it later.
 
 **After install:**
 
-1. Put the bot token in `/opt/sounddock/.env`:
-
-   ```
-   SOUNDDOCK_DISCORD_BOT_TOKEN=...
-   ```
-
-   or set it in **Admin → Integrations → Discord**.
-2. Start the profile:
+1. Set `SOUNDDOCK_DISCORD_BOT_TOKEN` in `/opt/sounddock/.env`, or paste the token in **Admin → Integrations → Discord**.
+2. Start it:
 
    ```bash
    cd /opt/sounddock
    docker compose --profile discord up -d
    ```
 
-3. In the web UI use **Invite SoundDock Bot** (do not hand-build OAuth URLs).
-4. Link accounts with `/link` in Discord, then complete the challenge in the web UI. Never type SoundDock credentials into Discord.
-
-The worker uses the same image as the API (`command: ["discord"]`).
+3. In the web UI, use **Invite SoundDock Bot**. Do not invent OAuth URLs by hand.
+4. In Discord, run `/link` and finish the challenge in the web UI. Never type SoundDock credentials into Discord.
 
 ## Cloudflare Tunnel
 
-Expose SoundDock without opening a port.
+Use this to publish SoundDock without opening a port on the host.
 
-1. Create a tunnel in the Cloudflare Zero Trust dashboard and copy the token.
-2. **During install:** paste the token when asked.
-3. **After install:** add to `.env`:
+1. Create a tunnel in Cloudflare Zero Trust and copy the token.
+2. During install, paste the token when asked, or later add to `.env`:
 
    ```
    CLOUDFLARE_TUNNEL_TOKEN=...
@@ -45,25 +36,24 @@ Expose SoundDock without opening a port.
    SOUNDDOCK_COOKIE_SECURE=true
    ```
 
-   Then:
+3. Start it:
 
    ```bash
    cd /opt/sounddock
    docker compose --profile cloudflare up -d
    ```
 
-4. Point the tunnel at the `sounddock` service port `8080`. Update the Discord OAuth redirect to `https://your-hostname/api/v1/auth/discord/callback`.
+4. Point the tunnel at port `8080`. Update the Discord OAuth redirect to `https://your-hostname/api/v1/auth/discord/callback`.
 
-## Host music folder
+## Music folder on the host
 
-The installer bind-mounts a host directory to `/libraries:ro`. Default: `/opt/sounddock/libraries`.
+Default: `/opt/sounddock/libraries`, mounted read-only at `/libraries`.
 
-- Drop files there, then add a library in the UI that points at `/libraries` (or a subfolder).
-- To change the host path later, set `SOUNDDOCK_LIBRARY_HOST` when running Compose, or edit the volume in `docker-compose.yml`.
+Put files in that folder, then add a library in the UI that points at `/libraries` (or a subfolder). To change the host path, set `SOUNDDOCK_LIBRARY_HOST` when running Compose, or edit the volume in `docker-compose.yml`.
 
-## Redis (repo Compose)
+## Redis
 
-Not in the one-click compose file. With a git checkout:
+Only in the repo `docker-compose.yml`:
 
 ```bash
 # .env
@@ -72,9 +62,9 @@ SOUNDDOCK_REDIS_URL=redis://redis:6379/0
 docker compose --profile redis up -d
 ```
 
-## Meilisearch (repo Compose)
+## Meilisearch
 
-Optional search backend. With a git checkout:
+Only in the repo `docker-compose.yml`:
 
 ```bash
 # .env
@@ -91,13 +81,11 @@ SOUNDDOCK_METRICS_ENABLED=true
 SOUNDDOCK_METRICS_TOKEN=...
 ```
 
-Prometheus scrape: `/metrics` (token required when set).
+Scrape `/metrics`. Send `Authorization: Bearer <token>` when a token is set.
 
-## Several extras at once
+## Discord bot and tunnel together
 
 ```bash
 cd /opt/sounddock
 docker compose --profile discord --profile cloudflare up -d
 ```
-
-Installer-generated compose does not include Redis/search. Copy those services from the repo `docker-compose.yml` if you need them on a one-click host.
