@@ -10,7 +10,7 @@ sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/Skila1/SoundDock/ma
 
 The installer writes `docker-compose.yml` and `.env` into `./sounddock` under the directory you ran it from. There is no path prompt. If you are already in a folder named `sounddock`, it installs there. Cloudflared, if enabled, is a systemd service. Point the tunnel at `http://localhost:8080`.
 
-Open `http://<host>:8080` and create the first local administrator. Configure Discord later under **Admin → Discord** (client ID, secret, sign-in toggle, bot). The page shows the OAuth redirect URL to paste into the Discord developer portal. If Discord sign-in is on and there is not already an administrator, the first Discord user becomes administrator.
+Open `http://<host>:8080` and create the first local administrator. Configure Discord later under **Admin → Discord** (client ID, secret, sign-in toggle, bot). Paste your Discord user ID under **Administrators** so you keep admin when you sign in with Discord. The page shows the OAuth redirect URL to paste into the Discord developer portal. If Discord sign-in is on and there is not already an administrator, the first Discord user becomes administrator.
 
 ```bash
 cd ~/sounddock
@@ -34,7 +34,7 @@ sudo env SD_UNATTENDED=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com
 
 ## Who may register with Discord
 
-In **Admin → Discord**, two independent toggles for new Discord accounts: require server, require role. Existing users and the first Discord administrator are not blocked.
+In **Admin → Discord**, two independent toggles for new Discord accounts: require server, require role. Existing users and Discord IDs listed under **Administrators** are not blocked.
 
 ## Compose without the installer
 
