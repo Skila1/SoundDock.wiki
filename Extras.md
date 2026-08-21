@@ -1,6 +1,6 @@
 # Extras
 
-Optional pieces are Docker Compose **profiles**. The installer can enable Cloudflare Tunnel. The Discord bot is started later from `/opt/sounddock` after you set the token in Admin. Redis and Meilisearch are in the repo compose file only.
+Optional pieces: Cloudflare Tunnel is a **systemd** service. The Discord bot is a Compose profile started later. Redis and Meilisearch are in the repo compose file only.
 
 Work from `/opt/sounddock` after install.
 
@@ -23,25 +23,18 @@ The bot plays from **your** SoundDock library. It does not play YouTube or Spoti
 
 ## Cloudflare Tunnel
 
-Use this to publish SoundDock without opening a port on the host.
+Use this to publish SoundDock without opening a port on the host. Cloudflared runs as a **systemd** service on the host (not Docker), so `http://localhost:8080` is the published SoundDock port.
 
-1. Create a tunnel in Cloudflare Zero Trust and copy the token.
-2. During install, paste the token when asked, or later add to `.env`:
-
-   ```
-   CLOUDFLARE_TUNNEL_TOKEN=...
-   SD_PUBLIC_URL=https://your-hostname
-   SD_COOKIE_SECURE=true
-   ```
-
-3. Start it by adding `cloudflare` to `COMPOSE_PROFILES` in `/opt/sounddock/.env` if needed, then:
+1. Create a tunnel in Cloudflare Zero Trust. Set the origin to `http://localhost:8080`. Copy the token.
+2. During install, paste the token when asked, or later:
 
    ```bash
-   cd /opt/sounddock
-   docker compose up -d
+   sudo cloudflared service install <token>
+   sudo systemctl enable --now cloudflared
+   sudo systemctl status cloudflared
    ```
 
-4. Point the tunnel at port `8080`. Update the Discord OAuth redirect to `https://your-hostname/api/v1/auth/discord/callback`.
+3. Discord OAuth redirect (after you enable Discord in Admin): `https://your-hostname/api/v1/auth/discord/callback`.
 
 ## Music folder on the host
 
