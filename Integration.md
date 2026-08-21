@@ -8,11 +8,13 @@ The web app uses only `/api/v1`. Your integration should do the same.
 
 | Who | How |
 |---|---|
-| Browser users | Discord OAuth. `GET /api/v1/auth/discord`, callback at `/api/v1/auth/discord/callback`. Session cookie `sd_session`. |
+| Browser users (Discord on) | Discord OAuth. `GET /api/v1/auth/discord`, callback at `/api/v1/auth/discord/callback`. Session cookie `sd_session`. |
+| Browser users (local) | `POST /api/v1/auth/login` with username and password. First local admin: `POST /api/v1/setup` when Discord is off and no users exist. |
 | Bots and scripts | API key from **Admin → Integrations**. Shown once. Header: `Authorization: Bearer sd_...` |
-| Password login | Not available |
 
 Create keys as an administrator. Treat them like passwords.
+
+`GET /api/v1/system/info` reports `features.discord_login` so a client can hide Discord.
 
 ## Typical bot flow
 

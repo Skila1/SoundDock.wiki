@@ -8,7 +8,7 @@ Work from `/opt/sounddock` after install.
 
 The bot plays from **your** SoundDock library. It does not play YouTube or Spotify.
 
-**During install:** answer `y` when asked to enable the worker. You can paste a bot token then, or set it later.
+**During install:** asked only if you enabled Discord sign-in. Answer `y` to enable the worker. You can paste a bot token then, or set it later.
 
 **After install:**
 

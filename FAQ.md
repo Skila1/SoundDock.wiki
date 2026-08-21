@@ -1,12 +1,20 @@
 # FAQ
 
-## Why Discord? Where is the admin password?
+## Do I have to use Discord?
 
-There is no password signup. Everyone signs in with Discord (`identify`). The admin is `SD_ADMIN_DISCORD_ID` in `.env`, applied every time SoundDock starts. If that value is empty, nobody is administrator.
+No. The installer asks. `SD_DISCORD_ENABLED=false` turns Discord sign-in and Discord admin assignment off. You then create a local administrator in the browser.
 
-## How do I find my Discord user ID?
+## How does Discord admin work?
 
-Discord **User Settings → Advanced → Developer Mode**. Right-click your avatar → **Copy User ID**.
+When Discord is on, `SD_ADMIN_DISCORD_ID` in `.env` is granted Administrator on every start. Empty means no one is auto-promoted that way. You can still create administrators under **Admin → Users**.
+
+## How do I find my Discord user, server, or role ID?
+
+Discord **User Settings → Advanced → Developer Mode**. Right-click the user, server, or role → **Copy ID**.
+
+## New Discord users cannot register
+
+An administrator may have enabled a server and/or role whitelist under **Admin → Discord**. You must be in that server and, if the role toggle is on, have that role. Existing accounts are not blocked.
 
 ## Sign-in fails or loops
 
@@ -34,9 +42,9 @@ If you use extras, start them again with `--profile discord` and/or `--profile c
 
 `/opt/sounddock/data` and the Postgres volume. `uninstall` without `--purge` keeps them.
 
-## Can I have more than one administrator?
+## Can I have more than one Discord administrator?
 
-Set `SD_ADMIN_DISCORD_ID` to a comma-separated list of user IDs and restart. If that list is non-empty, anyone not on it is not an administrator.
+Set `SD_ADMIN_DISCORD_ID` to a comma-separated list of user IDs and restart (Discord must be on). If that list is non-empty, Discord users not on it are not auto-administrators.
 
 ## Remote Import vs playlist URLs
 
