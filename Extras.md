@@ -2,7 +2,7 @@
 
 Optional pieces: Cloudflare Tunnel is a **systemd** service. The Discord bot is a Compose profile started later. Redis and Meilisearch are in the repo compose file only.
 
-Work from `/opt/sounddock` after install.
+Work from the `sounddock` folder the installer created (from home: `~/sounddock`).
 
 ## Discord bot
 
@@ -11,10 +11,10 @@ The bot plays from **your** SoundDock library. It does not play YouTube or Spoti
 **After install:**
 
 1. Paste the bot token in **Admin → Discord**.
-2. Add `discord` to `COMPOSE_PROFILES` in `/opt/sounddock/.env`, then:
+2. Add `discord` to `COMPOSE_PROFILES` in `.env`, then:
 
    ```bash
-   cd /opt/sounddock
+   cd ~/sounddock
    docker compose up -d
    ```
 
@@ -38,9 +38,9 @@ Use this to publish SoundDock without opening a port on the host. Cloudflared ru
 
 ## Music folder on the host
 
-Default: `/opt/sounddock/libraries`, mounted read-only at `/libraries`.
+Default: `libraries` next to `docker-compose.yml` (for example `~/sounddock/libraries`), mounted read-only at `/libraries`.
 
-Put files in that folder, then add a library in the UI that points at `/libraries` (or a subfolder). To change the host path, set `SD_LIBRARY_HOST` in `/opt/sounddock/.env` and run `docker compose up -d` from that directory.
+Put files in that folder, then add a library in the UI that points at `/libraries` (or a subfolder). To change the host path, set `SD_LIBRARY_HOST` in `.env` and run `docker compose up -d` from that directory.
 
 ## Redis
 
@@ -76,7 +76,9 @@ Scrape `/metrics`. Send `Authorization: Bearer <token>` when a token is set.
 
 ## Discord bot and tunnel together
 
+Tunnel is systemd (`cloudflared`). For the bot:
+
 ```bash
-cd /opt/sounddock
-docker compose --profile discord --profile cloudflare up -d
+cd ~/sounddock
+docker compose --profile discord up -d
 ```

@@ -1,6 +1,6 @@
 # Installation
 
-One command. A whiptail TUI (same idea as Proxmox helper scripts) writes a Docker Compose project (default `/opt/sounddock`). Docker publishes port 8080. Optional Cloudflare Tunnel is how you get a public hostname. You do not set an IP. Discord is not asked at install. Do not `apt install docker`.
+One command. A whiptail TUI (same idea as Proxmox helper scripts) writes a Docker Compose project in `./sounddock` under the current directory. From your home directory that is `~/sounddock`. Docker publishes port 8080. Optional Cloudflare Tunnel is how you get a public hostname. You do not set an IP. Discord is not asked at install. Do not `apt install docker`.
 
 Published image: `ghcr.io/skila1/sounddock:latest`
 
@@ -8,12 +8,12 @@ Published image: `ghcr.io/skila1/sounddock:latest`
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/Skila1/SoundDock/main/install.sh)"
 ```
 
-The installer writes `docker-compose.yml` and `.env` into the install directory (default `/opt/sounddock`). Use an absolute path. `~/sounddock` is expanded to `/root/sounddock` when you are root. Run Compose from **that** directory. Cloudflared, if enabled, is a systemd service. Point the tunnel at `http://localhost:8080`.
+The installer writes `docker-compose.yml` and `.env` into `./sounddock` under the directory you ran it from. There is no path prompt. If you are already in a folder named `sounddock`, it installs there. Cloudflared, if enabled, is a systemd service. Point the tunnel at `http://localhost:8080`.
 
 Open `http://<host>:8080` and create the first local administrator. Configure Discord later under **Admin → Discord** (client ID, secret, sign-in toggle, bot). The page shows the OAuth redirect URL to paste into the Discord developer portal. If Discord sign-in is on and there is not already an administrator, the first Discord user becomes administrator.
 
 ```bash
-cd /opt/sounddock
+cd ~/sounddock
 docker compose ps
 docker compose logs -f
 docker compose down

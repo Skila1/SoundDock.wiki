@@ -8,10 +8,10 @@ SoundDock is an open-source, self-hosted music platform for organising, streamin
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/Skila1/SoundDock/main/install.sh)"
 ```
 
-A whiptail installer writes a Compose project (default `/opt/sounddock`). Open port 8080 and create the first administrator. Discord is configured in Admin later.
+A whiptail installer writes a Compose project in `./sounddock` under the directory you run it from (`~/sounddock` from home). Open port 8080 and create the first administrator. Discord is configured in Admin later.
 
 ```bash
-cd /opt/sounddock
+cd ~/sounddock
 docker compose ps
 ```
 

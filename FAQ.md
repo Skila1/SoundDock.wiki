@@ -33,7 +33,7 @@ The package must be public, or you must `docker login ghcr.io`.
 ## How do I update?
 
 ```bash
-cd /opt/sounddock
+cd ~/sounddock
 docker compose pull
 docker compose up -d
 ```
@@ -42,7 +42,7 @@ Or `sudo sounddock update`. Profiles are in `.env` as `COMPOSE_PROFILES`.
 
 ## Where is my data?
 
-`/opt/sounddock/data` and the Postgres volume. `uninstall` without `--purge` keeps them.
+The `data` folder next to `docker-compose.yml` (for example `~/sounddock/data`) and the Postgres volume. `uninstall` without `--purge` keeps them.
 
 ## Can I have more than one Discord administrator?
 
@@ -68,7 +68,7 @@ Yes. See [[Integration]]. Start at `/api/docs` on your instance.
 ## Uninstall
 
 ```bash
-cd /opt/sounddock
+cd ~/sounddock
 docker compose down                 # keep data
-docker compose down -v && sudo rm -rf /opt/sounddock
+docker compose down -v && sudo rm -rf ~/sounddock
 ```
