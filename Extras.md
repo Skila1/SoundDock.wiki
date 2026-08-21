@@ -1,6 +1,6 @@
 # Extras
 
-Optional pieces are Docker Compose **profiles**. The installer asks about the Discord bot and Cloudflare Tunnel. Redis and Meilisearch are in the repo compose file only; add them yourself on a one-click host if you need them.
+Optional pieces are Docker Compose **profiles**. The installer can enable Cloudflare Tunnel. The Discord bot is started later from `/opt/sounddock` after you set the token in Admin. Redis and Meilisearch are in the repo compose file only.
 
 Work from `/opt/sounddock` after install.
 

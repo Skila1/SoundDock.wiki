@@ -2,11 +2,11 @@
 
 ## Do I have to use Discord?
 
-No. The installer TUI asks. Choose No and create a local administrator in the browser. `SD_DISCORD_ENABLED=false` is the unattended default.
+No. First visit is local administrator setup. Discord is a toggle in **Admin → Discord**. Local username and password always work.
 
 ## How does Discord admin work?
 
-When Discord is on, `SD_ADMIN_DISCORD_ID` in `.env` is granted Administrator on every start. Empty means no one is auto-promoted that way. You can still create administrators under **Admin → Users**.
+When Discord sign-in is on, the first Discord user (if there is not already an administrator) is granted Administrator and their snowflake is stored in the database. You can still create administrators under **Admin → Users**.
 
 ## How do I find my Discord user, server, or role ID?
 
@@ -46,7 +46,7 @@ Or `sudo sounddock update`. Profiles are in `.env` as `COMPOSE_PROFILES`.
 
 ## Can I have more than one Discord administrator?
 
-Set `SD_ADMIN_DISCORD_ID` to a comma-separated list of user IDs and restart (Discord must be on). If that list is non-empty, Discord users not on it are not auto-administrators.
+Create extra administrators under **Admin → Users**. The first Discord user is only auto-admin when no administrator exists yet.
 
 ## Remote Import vs playlist URLs
 
