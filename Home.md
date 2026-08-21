@@ -8,7 +8,12 @@ SoundDock is an open-source, self-hosted music platform for organising, streamin
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/Skila1/SoundDock/main/install.sh)"
 ```
 
-A whiptail installer will ask for URL and options. After that: `sudo sounddock status`.
+A whiptail installer will ask for the Compose directory (default `/opt/sounddock`), URL, and options. After that:
+
+```bash
+cd /opt/sounddock
+docker compose ps
+```
 
 ## Guides
 

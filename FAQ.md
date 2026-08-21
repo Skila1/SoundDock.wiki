@@ -33,10 +33,12 @@ The package must be public, or you must `docker login ghcr.io`.
 ## How do I update?
 
 ```bash
-sudo sounddock update
+cd /opt/sounddock
+docker compose pull
+docker compose up -d
 ```
 
-If you use extras, start them again with `--profile discord` and/or `--profile cloudflare`, then check `docker compose ps`.
+Or `sudo sounddock update`. Profiles are in `.env` as `COMPOSE_PROFILES`.
 
 ## Where is my data?
 
@@ -66,6 +68,7 @@ Yes. See [[Integration]]. Start at `/api/docs` on your instance.
 ## Uninstall
 
 ```bash
-sudo sounddock uninstall          # keep data
-sudo sounddock uninstall --purge  # delete /opt/sounddock and volumes
+cd /opt/sounddock
+docker compose down                 # keep data
+docker compose down -v && sudo rm -rf /opt/sounddock
 ```

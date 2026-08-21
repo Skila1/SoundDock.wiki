@@ -8,16 +8,16 @@ Work from `/opt/sounddock` after install.
 
 The bot plays from **your** SoundDock library. It does not play YouTube or Spotify.
 
-**During install:** asked only if you enabled Discord sign-in. Answer `y` to enable the worker. You can paste a bot token then, or set it later.
+**During install:** the TUI asks only if you enabled Discord sign-in. You can paste a bot token then, or set it later.
 
 **After install:**
 
 1. Set `SD_DISCORD_BOT_TOKEN` in `/opt/sounddock/.env`, or paste the token in **Admin → Integrations → Discord**.
-2. Start it:
+2. Add `discord` to `COMPOSE_PROFILES` in that `.env` if it is not already there, then:
 
    ```bash
    cd /opt/sounddock
-   docker compose --profile discord up -d
+   docker compose up -d
    ```
 
 3. In the web UI, use **Invite SoundDock Bot**. Do not invent OAuth URLs by hand.
@@ -36,11 +36,11 @@ Use this to publish SoundDock without opening a port on the host.
    SD_COOKIE_SECURE=true
    ```
 
-3. Start it:
+3. Start it by adding `cloudflare` to `COMPOSE_PROFILES` in `/opt/sounddock/.env` if needed, then:
 
    ```bash
    cd /opt/sounddock
-   docker compose --profile cloudflare up -d
+   docker compose up -d
    ```
 
 4. Point the tunnel at port `8080`. Update the Discord OAuth redirect to `https://your-hostname/api/v1/auth/discord/callback`.
@@ -49,7 +49,7 @@ Use this to publish SoundDock without opening a port on the host.
 
 Default: `/opt/sounddock/libraries`, mounted read-only at `/libraries`.
 
-Put files in that folder, then add a library in the UI that points at `/libraries` (or a subfolder). To change the host path, set `SD_LIBRARY_HOST` when running Compose, or edit the volume in `docker-compose.yml`.
+Put files in that folder, then add a library in the UI that points at `/libraries` (or a subfolder). To change the host path, set `SD_LIBRARY_HOST` in `/opt/sounddock/.env` and run `docker compose up -d` from that directory.
 
 ## Redis
 

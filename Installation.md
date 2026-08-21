@@ -1,6 +1,6 @@
 # Installation
 
-One command. A whiptail TUI (same idea as Proxmox helper scripts) collects options, installs Docker if needed, writes `/opt/sounddock`, pulls the published image, and starts SoundDock. You do not need to clone the repo. Do not `apt install docker` (Debian's `docker` package is not Docker Engine).
+One command. A whiptail TUI (same idea as Proxmox helper scripts) collects options, installs Docker if needed, and writes a Docker Compose project (default `/opt/sounddock`). You do not need to clone the repo. Do not `apt install docker` (Debian's `docker` package is not Docker Engine).
 
 Published image: `ghcr.io/skila1/sounddock:latest`
 
@@ -8,16 +8,19 @@ Published image: `ghcr.io/skila1/sounddock:latest`
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/Skila1/SoundDock/main/install.sh)"
 ```
 
-Use Tab and Enter. Use Spacebar on checklists. Cancel aborts. The wizard asks for public URL, library folder, Discord sign-in, optional bot token, and optional Cloudflare Tunnel.
+Use Tab and Enter. Use Spacebar on checklists. Cancel aborts. The wizard asks for the Compose directory, public URL, library folder, Discord sign-in, optional bot token, and optional Cloudflare Tunnel.
+
+That directory is a normal Compose project (`.env` + `docker-compose.yml`):
 
 ```bash
-sudo sounddock status
-sudo sounddock update
-sudo sounddock logs
-sudo sounddock doctor
-sudo sounddock uninstall          # keeps /opt/sounddock/data
-sudo sounddock uninstall --purge
+cd /opt/sounddock
+docker compose ps
+docker compose logs -f
+docker compose down
+docker compose pull && docker compose up -d
 ```
+
+`SD_IMAGE`, `SD_LIBRARY_HOST`, and `COMPOSE_PROFILES` live in `.env`. Optional helper: `sudo sounddock status|update|logs|doctor|uninstall`.
 
 Unattended (defaults / env, no TUI):
 
