@@ -14,7 +14,7 @@ Sign-in is Discord only. The administrator is the Discord user ID you set at ins
 ## Install
 
 ```bash
-export SOUNDDOCK_IMAGE=ghcr.io/skila1/sounddock:latest
+export SD_IMAGE=ghcr.io/skila1/sounddock:latest
 curl -fsSL https://raw.githubusercontent.com/Skila1/SoundDock/main/install.sh | sudo bash
 ```
 

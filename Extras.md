@@ -12,7 +12,7 @@ The bot plays from **your** SoundDock library. It does not play YouTube or Spoti
 
 **After install:**
 
-1. Set `SOUNDDOCK_DISCORD_BOT_TOKEN` in `/opt/sounddock/.env`, or paste the token in **Admin → Integrations → Discord**.
+1. Set `SD_DISCORD_BOT_TOKEN` in `/opt/sounddock/.env`, or paste the token in **Admin → Integrations → Discord**.
 2. Start it:
 
    ```bash
@@ -32,8 +32,8 @@ Use this to publish SoundDock without opening a port on the host.
 
    ```
    CLOUDFLARE_TUNNEL_TOKEN=...
-   SOUNDDOCK_PUBLIC_URL=https://your-hostname
-   SOUNDDOCK_COOKIE_SECURE=true
+   SD_PUBLIC_URL=https://your-hostname
+   SD_COOKIE_SECURE=true
    ```
 
 3. Start it:
@@ -49,7 +49,7 @@ Use this to publish SoundDock without opening a port on the host.
 
 Default: `/opt/sounddock/libraries`, mounted read-only at `/libraries`.
 
-Put files in that folder, then add a library in the UI that points at `/libraries` (or a subfolder). To change the host path, set `SOUNDDOCK_LIBRARY_HOST` when running Compose, or edit the volume in `docker-compose.yml`.
+Put files in that folder, then add a library in the UI that points at `/libraries` (or a subfolder). To change the host path, set `SD_LIBRARY_HOST` when running Compose, or edit the volume in `docker-compose.yml`.
 
 ## Redis
 
@@ -57,7 +57,7 @@ Only in the repo `docker-compose.yml`:
 
 ```bash
 # .env
-SOUNDDOCK_REDIS_URL=redis://redis:6379/0
+SD_REDIS_URL=redis://redis:6379/0
 
 docker compose --profile redis up -d
 ```
@@ -68,8 +68,8 @@ Only in the repo `docker-compose.yml`:
 
 ```bash
 # .env
-SOUNDDOCK_MEILISEARCH_URL=http://meilisearch:7700
-SOUNDDOCK_MEILISEARCH_KEY=a-long-random-key
+SD_MEILISEARCH_URL=http://meilisearch:7700
+SD_MEILISEARCH_KEY=a-long-random-key
 
 docker compose --profile search up -d
 ```
@@ -77,8 +77,8 @@ docker compose --profile search up -d
 ## Metrics
 
 ```
-SOUNDDOCK_METRICS_ENABLED=true
-SOUNDDOCK_METRICS_TOKEN=...
+SD_METRICS_ENABLED=true
+SD_METRICS_TOKEN=...
 ```
 
 Scrape `/metrics`. Send `Authorization: Bearer <token>` when a token is set.

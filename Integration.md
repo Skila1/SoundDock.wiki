@@ -29,7 +29,7 @@ Browser origins may send `Authorization` and `Content-Type`. Session cookies are
 
 ## OpenSubsonic
 
-Set `SOUNDDOCK_OPENSUBSONIC=true` and point a Subsonic-compatible client at `/rest`. This is a small subset (ping, license, music folders). Paths to files on disk are never returned.
+Set `SD_OPENSUBSONIC=true` and point a Subsonic-compatible client at `/rest`. This is a small subset (ping, license, music folders). Paths to files on disk are never returned.
 
 ## Webhooks
 

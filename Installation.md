@@ -14,12 +14,12 @@ Published image: `ghcr.io/skila1/sounddock:latest`
    Examples: `http://127.0.0.1:8080/api/v1/auth/discord/callback` or `https://music.example.com/api/v1/auth/discord/callback`
 3. Scope: `identify` only.
 4. Copy the **Client ID** and **Client Secret**.
-5. Copy your Discord user ID (Developer Mode, right-click your avatar, **Copy User ID**). That account is administrator (`SOUNDDOCK_ADMIN_DISCORD_ID`).
+5. Copy your Discord user ID (Developer Mode, right-click your avatar, **Copy User ID**). That account is administrator (`SD_ADMIN_DISCORD_ID`).
 
 ## One-click
 
 ```bash
-export SOUNDDOCK_IMAGE=ghcr.io/skila1/sounddock:latest
+export SD_IMAGE=ghcr.io/skila1/sounddock:latest
 curl -fsSL https://raw.githubusercontent.com/Skila1/SoundDock/main/install.sh | sudo bash
 ```
 
@@ -43,7 +43,7 @@ Open the public URL and **Continue with Discord**. There is no admin password.
 
 ## Commands
 
-Keep `install.sh` (or download it again). Default install prefix is `/opt/sounddock` (`SOUNDDOCK_PREFIX` to change).
+Keep `install.sh` (or download it again). Default install prefix is `/opt/sounddock` (`SD_PREFIX` to change).
 
 ```bash
 sudo bash install.sh status
@@ -56,7 +56,7 @@ sudo bash install.sh uninstall --purge  # deletes data and volumes
 
 ## Compose without the installer
 
-Copy `docker-compose.yml` and `.env.example` to `.env`. Set Discord values and `SOUNDDOCK_IMAGE=ghcr.io/skila1/sounddock:latest`, then:
+Copy `docker-compose.yml` and `.env.example` to `.env`. Set Discord values and `SD_IMAGE=ghcr.io/skila1/sounddock:latest`, then:
 
 ```bash
 docker compose pull
@@ -69,7 +69,7 @@ PostgreSQL 16 is required. FFmpeg is optional (transcode and Discord audio).
 
 ```bash
 cp .env.example .env
-# set POSTGRES_PASSWORD, SOUNDDOCK_MASTER_KEY, Discord client ID/secret, SOUNDDOCK_ADMIN_DISCORD_ID
+# set POSTGRES_PASSWORD, SD_MASTER_KEY, Discord client ID/secret, SD_ADMIN_DISCORD_ID
 docker compose up -d --build
 ```
 

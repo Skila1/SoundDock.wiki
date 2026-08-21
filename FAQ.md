@@ -2,7 +2,7 @@
 
 ## Why Discord? Where is the admin password?
 
-There is no password signup. Everyone signs in with Discord (`identify`). The admin is `SOUNDDOCK_ADMIN_DISCORD_ID` in `.env`, applied every time SoundDock starts. If that value is empty, nobody is administrator.
+There is no password signup. Everyone signs in with Discord (`identify`). The admin is `SD_ADMIN_DISCORD_ID` in `.env`, applied every time SoundDock starts. If that value is empty, nobody is administrator.
 
 ## How do I find my Discord user ID?
 
@@ -10,14 +10,14 @@ Discord **User Settings → Advanced → Developer Mode**. Right-click your avat
 
 ## Sign-in fails or loops
 
-- Redirect URL must match exactly: `{SOUNDDOCK_PUBLIC_URL}/api/v1/auth/discord/callback` (no trailing slash on the public URL).
-- `SOUNDDOCK_PUBLIC_URL` must be the URL you type in the browser (scheme, host, port).
-- Behind HTTPS or a reverse proxy, set `SOUNDDOCK_COOKIE_SECURE=true` and `SOUNDDOCK_TRUSTED_PROXIES` to the proxy CIDR.
+- Redirect URL must match exactly: `{SD_PUBLIC_URL}/api/v1/auth/discord/callback` (no trailing slash on the public URL).
+- `SD_PUBLIC_URL` must be the URL you type in the browser (scheme, host, port).
+- Behind HTTPS or a reverse proxy, set `SD_COOKIE_SECURE=true` and `SD_TRUSTED_PROXIES` to the proxy CIDR.
 
 ## Which image do I pull?
 
 ```bash
-export SOUNDDOCK_IMAGE=ghcr.io/skila1/sounddock:latest
+export SD_IMAGE=ghcr.io/skila1/sounddock:latest
 ```
 
 The package must be public, or you must `docker login ghcr.io`.
@@ -36,7 +36,7 @@ If you use extras, start them again with `--profile discord` and/or `--profile c
 
 ## Can I have more than one administrator?
 
-Set `SOUNDDOCK_ADMIN_DISCORD_ID` to a comma-separated list of user IDs and restart. If that list is non-empty, anyone not on it is not an administrator.
+Set `SD_ADMIN_DISCORD_ID` to a comma-separated list of user IDs and restart. If that list is non-empty, anyone not on it is not an administrator.
 
 ## Remote Import vs playlist URLs
 
