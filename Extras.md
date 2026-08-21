@@ -8,12 +8,10 @@ Work from `/opt/sounddock` after install.
 
 The bot plays from **your** SoundDock library. It does not play YouTube or Spotify.
 
-**During install:** the TUI asks only if you enabled Discord sign-in. You can paste a bot token then, or set it later.
-
 **After install:**
 
-1. Set `SD_DISCORD_BOT_TOKEN` in `/opt/sounddock/.env`, or paste the token in **Admin → Integrations → Discord**.
-2. Add `discord` to `COMPOSE_PROFILES` in that `.env` if it is not already there, then:
+1. Paste the bot token in **Admin → Discord**.
+2. Add `discord` to `COMPOSE_PROFILES` in `/opt/sounddock/.env`, then:
 
    ```bash
    cd /opt/sounddock
