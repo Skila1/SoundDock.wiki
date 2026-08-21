@@ -8,7 +8,7 @@ Published image: `ghcr.io/skila1/sounddock:latest`
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/Skila1/SoundDock/main/install.sh)"
 ```
 
-The installer writes `docker-compose.yml` and `.env` into the install directory (default `/opt/sounddock`). Run Compose from **that** directory, not from `~/sounddock` unless that is the path you chose. Cloudflared, if enabled, is a systemd service. Point the tunnel at `http://localhost:8080`.
+The installer writes `docker-compose.yml` and `.env` into the install directory (default `/opt/sounddock`). Use an absolute path. `~/sounddock` is expanded to `/root/sounddock` when you are root. Run Compose from **that** directory. Cloudflared, if enabled, is a systemd service. Point the tunnel at `http://localhost:8080`.
 
 Open `http://<host>:8080` and create the first local administrator. Configure Discord later under **Admin → Discord** (client ID, secret, sign-in toggle, bot). The page shows the OAuth redirect URL to paste into the Discord developer portal. If Discord sign-in is on and there is not already an administrator, the first Discord user becomes administrator.
 
