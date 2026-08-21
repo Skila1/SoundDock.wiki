@@ -2,7 +2,7 @@
 
 ## Do I have to use Discord?
 
-No. The installer asks. `SD_DISCORD_ENABLED=false` turns Discord sign-in and Discord admin assignment off. You then create a local administrator in the browser.
+No. The installer TUI asks. Choose No and create a local administrator in the browser. `SD_DISCORD_ENABLED=false` is the unattended default.
 
 ## How does Discord admin work?
 
@@ -33,7 +33,7 @@ The package must be public, or you must `docker login ghcr.io`.
 ## How do I update?
 
 ```bash
-sudo bash install.sh update
+sudo sounddock update
 ```
 
 If you use extras, start them again with `--profile discord` and/or `--profile cloudflare`, then check `docker compose ps`.
@@ -61,11 +61,11 @@ Yes. See [[Integration]]. Start at `/api/docs` on your instance.
 ## Health
 
 - `/healthz` and `/readyz` on the server
-- `install.sh doctor` checks Docker and `http://127.0.0.1:8080/healthz`
+- `sudo sounddock doctor` checks Docker and `http://127.0.0.1:8080/healthz`
 
 ## Uninstall
 
 ```bash
-sudo bash install.sh uninstall          # keep data
-sudo bash install.sh uninstall --purge  # delete /opt/sounddock and volumes
+sudo sounddock uninstall          # keep data
+sudo sounddock uninstall --purge  # delete /opt/sounddock and volumes
 ```
